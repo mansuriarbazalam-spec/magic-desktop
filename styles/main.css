@@ -16,7 +16,6 @@
 /* ---- Custom Properties ---- */
 :root {
   --color-primary: #2196F3;
-  --color-bg: #1a1a2e;
   --color-surface: #16213e;
   --color-text: #e0e0e0;
   --color-accent: #00d4ff;
@@ -31,7 +30,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--color-bg);
+  background: transparent;
   color: var(--color-text);
   font-family: var(--font-system);
 }
@@ -39,15 +38,13 @@ body {
 /* ================================================================
    Layer System
    ================================================================
-   All layers are absolutely positioned and fill the viewport.
+   Overlay layers are absolutely positioned and fill the viewport.
    Z-index determines stacking order.
+   Removed desktop-layer, window-layer, ui-layer (real OS handles those).
    ================================================================ */
 
 #camera-container,
-#desktop-layer,
-#window-layer,
 #keyboard-layer,
-#ui-layer,
 #cursor-layer,
 #hand-debug-canvas,
 #hud-container {
@@ -65,41 +62,26 @@ body {
   pointer-events: none;
 }
 
-/* 2 — Desktop background and icons */
-#desktop-layer {
+/* 2 — Virtual keyboard */
+#keyboard-layer {
   z-index: 2;
 }
 
-/* 3 — Floating windows */
-#window-layer {
-  z-index: 3;
-}
-
-/* 4 — Virtual keyboard */
-#keyboard-layer {
-  z-index: 4;
-}
-
-/* 5 — UI overlays (menus, taskbar) */
-#ui-layer {
-  z-index: 5;
-}
-
-/* 6 — Custom cursor */
+/* 3 — Custom cursor */
 #cursor-layer {
-  z-index: 6;
+  z-index: 3;
   pointer-events: none;
 }
 
-/* 7 — Hand skeleton debug overlay */
+/* 4 — Hand skeleton debug overlay */
 #hand-debug-canvas {
-  z-index: 7;
+  z-index: 4;
   pointer-events: none;
   display: none;
 }
 
-/* 8 — HUD messages / notifications */
+/* 5 — HUD messages / notifications */
 #hud-container {
-  z-index: 8;
+  z-index: 5;
   pointer-events: none;
 }

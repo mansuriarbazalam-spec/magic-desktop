@@ -103,6 +103,9 @@ export class KeyboardManager {
       this.handleSpecialKey(key);
     } else {
       const char = this.shiftActive ? key.toUpperCase() : key;
+
+      // Send character to the real OS via IPC
+      window.electronAPI?.keyboardType(char);
       bus.emit('keyboard:key', { key: char, type: 'char' });
 
       // Auto-disable shift after one character
@@ -120,9 +123,11 @@ export class KeyboardManager {
         this.renderer.renderLayout(LAYOUTS[this.shiftActive ? 'shift' : 'qwerty']);
         break;
       case '⌫':
+        window.electronAPI?.keyboardPress('Backspace');
         bus.emit('keyboard:key', { key: 'Backspace', type: 'special' });
         break;
       case '↵':
+        window.electronAPI?.keyboardPress('Enter');
         bus.emit('keyboard:key', { key: 'Enter', type: 'special' });
         bus.emit('keyboard:submit', { value: '' });
         break;
