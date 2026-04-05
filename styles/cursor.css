@@ -1,0 +1,113 @@
+/* ═══════════════════════════════════════════════════
+   VIRTUAL CURSOR STYLES
+   ═══════════════════════════════════════════════════ */
+
+#cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 600;
+}
+
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  transition: transform 0.05s ease-out;
+  will-change: transform;
+  z-index: 9999;
+}
+
+/* Default pointer state */
+.cursor[data-state="pointing"],
+.cursor[data-state="idle"] {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 40%, transparent 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(33,150,243,0.5), 0 0 16px rgba(33,150,243,0.2);
+}
+
+/* Hover state — hand pointer */
+.cursor[data-state="hovering"] {
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, rgba(33,150,243,0.9) 0%, rgba(33,150,243,0.5) 40%, transparent 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(33,150,243,0.6), 0 0 24px rgba(33,150,243,0.3);
+}
+
+/* Click state — shrink pulse */
+.cursor[data-state="clicking"] {
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(33,150,243,0.8) 50%, transparent 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(33,150,243,0.8), 0 0 32px rgba(33,150,243,0.4);
+  animation: cursor-click 0.15s ease-out;
+}
+
+/* Drag state — grab indicator */
+.cursor[data-state="dragging"] {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, rgba(255,152,0,0.8) 0%, rgba(255,152,0,0.4) 40%, transparent 70%);
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(255,152,0,0.5), 0 0 20px rgba(255,152,0,0.2);
+}
+
+/* Loading state — pulsing */
+.cursor[data-state="loading"] {
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle, rgba(150,150,150,0.6) 0%, rgba(150,150,150,0.3) 40%, transparent 70%);
+  border-radius: 50%;
+  animation: cursor-pulse 1s ease-in-out infinite;
+}
+
+/* Cursor center dot */
+.cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor[data-state="dragging"]::after {
+  background: #fff3e0;
+}
+
+/* Animations */
+@keyframes cursor-click {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.7); }
+  100% { transform: scale(1); }
+}
+
+@keyframes cursor-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Cursor trail (optional, subtle) */
+.cursor-trail {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, rgba(33,150,243,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}

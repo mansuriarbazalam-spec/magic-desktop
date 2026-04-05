@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Desktop</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+  <link rel="stylesheet" href="/styles/desktop.css" />
+  <link rel="stylesheet" href="/styles/window.css" />
+  <link rel="stylesheet" href="/styles/keyboard.css" />
+  <link rel="stylesheet" href="/styles/taskbar.css" />
+  <link rel="stylesheet" href="/styles/cursor.css" />
+</head>
+<body>
+  <!-- Layer 1: Camera feed (hidden, used only for MediaPipe input) -->
+  <div id="camera-container"></div>
+
+  <!-- Layer 2: Desktop surface (icons + wallpaper) -->
+  <div id="desktop-layer"></div>
+
+  <!-- Layer 3: Window layer (open application windows) -->
+  <div id="window-layer"></div>
+
+  <!-- Layer 4: Virtual keyboard (when active) -->
+  <div id="keyboard-layer"></div>
+
+  <!-- Layer 5: UI overlay (taskbar, context menu, start menu) -->
+  <div id="ui-layer">
+    <div id="taskbar-container"></div>
+    <div id="context-menu-container"></div>
+    <div id="start-menu-container"></div>
+  </div>
+
+  <!-- Layer 6: Virtual cursor -->
+  <div id="cursor-layer"></div>
+
+  <!-- Layer 7: Hand debug overlay (optional) -->
+  <canvas id="hand-debug-canvas"></canvas>
+
+  <!-- Layer 8: HUD (status messages, gesture hints) -->
+  <div id="hud-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
